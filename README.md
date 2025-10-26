@@ -423,7 +423,6 @@ docker-compose logs -f postgres
 
 ## Melhorias Futuras (Diferenciais)
 
-- [ ] Frontend Angular com telas de CRUD
 - [ ] Service Discovery (Eureka)
 - [ ] API Gateway
 - [ ] Circuit Breaker (Resilience4j)
