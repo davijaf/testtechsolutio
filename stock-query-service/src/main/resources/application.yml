@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: stock-query-service
+
+server:
+  port: 8082
+
+product:
+  service:
+    url: http://localhost:8081
+
+stock:
+  limite:
+    minimo: 10
+
+logging:
+  level:
+    com.techsolutio.stock: DEBUG
+

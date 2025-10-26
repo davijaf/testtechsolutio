@@ -1,0 +1,94 @@
+<div class="container">
+  <!-- Modal de Confirmação de Exclusão -->
+  <div *ngIf="showDeleteModal" class="modal-overlay" (click)="closeDeleteModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>⚠️ Confirmar Exclusão</h2>
+      </div>
+      <div class="modal-body">
+        <p>Tem certeza que deseja excluir este produto?</p>
+        <p class="modal-warning">Esta ação não pode ser desfeita.</p>
+      </div>
+      <div class="modal-actions">
+        <button (click)="closeDeleteModal()" class="btn btn-cancel">
+          ❌ Cancelar
+        </button>
+        <button (click)="confirmDelete()" class="btn btn-delete">
+          🗑️ Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Sucesso -->
+  <div *ngIf="successMessage" class="toast toast-success">
+    <div class="toast-content">
+      <span class="toast-icon">✅</span>
+      <span class="toast-message">{{ successMessage }}</span>
+    </div>
+  </div>
+
+  <!-- Toast de Erro -->
+  <div *ngIf="deleteError" class="toast toast-error">
+    <div class="toast-content">
+      <span class="toast-icon">❌</span>
+      <span class="toast-message">{{ deleteError }}</span>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>Lista de Produtos</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando produtos...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    ❌ {{ error }}
+    <button (click)="loadProducts()" class="btn-retry">Tentar novamente</button>
+  </div>
+
+  <div *ngIf="!loading && !error && products.length === 0" class="empty-state">
+    <h2>Nenhum produto cadastrado</h2>
+    <p>Comece cadastrando seu primeiro produto!</p>
+    <a routerLink="/products/new" class="btn btn-primary">Cadastrar Produto</a>
+  </div>
+
+  <div *ngIf="!loading && !error && products.length > 0" class="products-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <div class="product-header">
+        <h3>{{ product.nome }}</h3>
+        <span class="product-id">#{{ product.id }}</span>
+      </div>
+
+      <p class="product-description">{{ product.descricao || 'Sem descrição' }}</p>
+
+      <div class="product-details">
+        <div class="detail-item">
+          <span class="label">Preço:</span>
+          <span class="value price">R$ {{ product.preco.toFixed(2) }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">Estoque:</span>
+          <span class="value">{{ product.quantidadeEstoque }} unidades</span>
+        </div>
+
+        <div class="stock-status">
+          <span [class]="'badge ' + getStockClass(product.quantidadeEstoque)">
+            {{ getStockLabel(product.quantidadeEstoque) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <a [routerLink]="['/products/edit', product.id]" class="btn btn-edit">Editar</a>
+        <a [routerLink]="['/stock', product.id]" class="btn btn-info">Consultar Estoque</a>
+        <button (click)="deleteProduct(product.id)" class="btn btn-delete">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+

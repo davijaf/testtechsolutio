@@ -1,0 +1,22 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1>{{ title }}</h1>
+      </div>
+      <ul class="nav-menu">
+        <li><a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Produtos</a></li>
+        <li><a routerLink="/products/new" routerLinkActive="active"> Novo Produto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 TechSolutio - Sistema de Gerenciamento de Produtos | Desenvolvido com Angular 17 + Spring Boot 3</p>
+  </footer>
+</div>
+

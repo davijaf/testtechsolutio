@@ -1,0 +1,81 @@
+<div class="container">
+  <div class="header">
+    <h1>Consulta de Estoque</h1>
+    <a routerLink="/products" class="btn btn-back">⬅️ Voltar para Lista</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Consultando estoque...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    ❌ {{ error }}
+    <button (click)="refreshStock()" class="btn-retry">Tentar novamente</button>
+  </div>
+
+  <div *ngIf="!loading && !error && stockInfo" class="stock-container">
+    <div class="product-info-card">
+      <div class="card-header">
+        <h2>{{ stockInfo.nome }}</h2>
+        <span class="product-id">#{{ stockInfo.productId }}</span>
+      </div>
+
+      <p class="product-description">{{ stockInfo.descricao }}</p>
+
+      <div class="product-price">
+        <span class="price-label">Preço:</span>
+        <span class="price-value">R$ {{ stockInfo.preco.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <div class="stock-status-card" [class]="getStockLevelClass()">
+      <div class="status-header">
+        <h3>Status do Estoque</h3>
+        <button (click)="refreshStock()" class="btn-refresh">🔄 Atualizar</button>
+      </div>
+
+      <div class="stock-quantity">
+        <div class="quantity-display">
+          <span class="quantity-number">{{ stockInfo.quantidadeEstoque }}</span>
+          <span class="quantity-label">unidades disponíveis</span>
+        </div>
+      </div>
+
+      <div class="stock-bar">
+        <div class="stock-bar-fill" [style.width.%]="getStockPercentage()"></div>
+      </div>
+
+      <div class="stock-alert" [class.low-stock]="stockInfo.estoqueBaixo" [class.good-stock]="!stockInfo.estoqueBaixo">
+        <span class="alert-icon">{{ stockInfo.estoqueBaixo ? '⚠️' : '✅' }}</span>
+        <span class="alert-message">{{ stockInfo.mensagem }}</span>
+      </div>
+
+      <div class="stock-details">
+        <div class="detail-row">
+          <span class="detail-label">Limite Mínimo:</span>
+          <span class="detail-value">10 unidades</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Status:</span>
+          <span class="detail-value" [class.text-danger]="stockInfo.estoqueBaixo" [class.text-success]="!stockInfo.estoqueBaixo">
+            {{ stockInfo.estoqueBaixo ? 'ESTOQUE BAIXO' : 'ESTOQUE NORMAL' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-card">
+      <h3>Ações Disponíveis</h3>
+      <div class="action-buttons">
+        <a [routerLink]="['/products/edit', stockInfo.productId]" class="btn btn-edit">
+          Editar Produto
+        </a>
+        <a routerLink="/products" class="btn btn-list">
+          Ver Todos os Produtos
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
